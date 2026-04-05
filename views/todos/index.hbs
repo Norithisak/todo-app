@@ -1,0 +1,41 @@
+<div class="page-header">
+  <h1 class="page-title">My Todos</h1>
+  <a href="/todos/new" class="btn btn-primary">+ New Todo</a>
+</div>
+
+{{#if hasTodos}}
+  <div class="todo-list">
+    {{#each todos}}
+      <div class="todo-card {{#if completed}}is-done{{/if}}">
+        <div class="todo-body">
+          <div class="todo-title-row">
+            {{#if completed}}
+              <span class="badge badge-done">Done</span>
+            {{else}}
+              <span class="badge badge-pending">Pending</span>
+            {{/if}}
+            <span class="todo-title">{{title}}</span>
+          </div>
+          {{#if description}}
+            <p class="todo-desc">{{description}}</p>
+          {{/if}}
+        </div>
+        <div class="todo-actions">
+          <a href="/todos/{{id}}" class="btn btn-outline btn-sm">View</a>
+          <a href="/todos/{{id}}/edit" class="btn btn-outline btn-sm">Edit</a>
+          <form action="/todos/{{id}}/delete" method="POST"
+                onsubmit="return confirm('Delete this todo?')" style="margin:0">
+            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+          </form>
+        </div>
+      </div>
+    {{/each}}
+  </div>
+{{else}}
+  <div class="empty-state">
+    <div class="empty-icon">✦</div>
+    <h2 class="empty-title">Nothing here yet</h2>
+    <p class="empty-sub">Create your first todo and get things done.</p>
+    <a href="/todos/new" class="btn btn-primary">Create a todo</a>
+  </div>
+{{/if}}

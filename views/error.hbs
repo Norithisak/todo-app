@@ -1,0 +1,9 @@
+<div class="text-center py-5">
+  <h1 class="display-4 text-danger">Oops!</h1>
+  <p class="fs-5 mb-4">{{message}}</p>
+  <a href="/todos" class="btn btn-primary">Back to Todos</a>
+
+  {{#if stack}}
+    <pre class="text-start mt-4 p-3 bg-light border rounded small text-danger">{{stack}}</pre>
+  {{/if}}
+</div>

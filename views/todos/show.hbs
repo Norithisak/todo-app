@@ -1,0 +1,30 @@
+<div class="show-card">
+  <div class="show-header">
+    <h1 class="show-title">{{todo.title}}</h1>
+    {{#if todo.completed}}
+      <span class="badge badge-done">Done</span>
+    {{else}}
+      <span class="badge badge-pending">Pending</span>
+    {{/if}}
+  </div>
+
+  {{#if todo.description}}
+    <p class="show-desc">{{todo.description}}</p>
+  {{/if}}
+
+  <dl class="show-meta">
+    <dt>Created</dt>
+    <dd>{{formatDate todo.createdAt}}{{formatDate todo.created_at}}</dd>
+    <dt>Updated</dt>
+    <dd>{{formatDate todo.updatedAt}}{{formatDate todo.updated_at}}</dd>
+  </dl>
+
+  <div class="show-actions">
+    <a href="/todos/{{todo.id}}/edit" class="btn btn-primary">Edit</a>
+    <form action="/todos/{{todo.id}}/delete" method="POST"
+          onsubmit="return confirm('Delete this todo?')" style="margin:0">
+      <button type="submit" class="btn btn-danger">Delete</button>
+    </form>
+    <a href="/todos" class="btn btn-outline">Back to list</a>
+  </div>
+</div>

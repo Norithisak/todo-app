@@ -1,0 +1,35 @@
+<h1 class="page-title" style="margin-bottom:1.75rem">New Todo</h1>
+
+<div class="form-card">
+  <form action="/todos" method="POST">
+    <div class="form-group">
+      <label for="title" class="form-label">Title <span class="req">*</span></label>
+      <input
+        type="text"
+        id="title"
+        name="title"
+        class="form-control"
+        value="{{values.title}}"
+        placeholder="What needs to be done?"
+        required
+        autofocus
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="description" class="form-label">Description</label>
+      <textarea
+        id="description"
+        name="description"
+        class="form-control"
+        rows="3"
+        placeholder="Optional details…"
+      >{{values.description}}</textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Create Todo</button>
+      <a href="/todos" class="btn btn-outline">Cancel</a>
+    </div>
+  </form>
+</div>
